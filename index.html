@@ -4,32 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para ti ❤️</title>
+    <!-- Importando fuentes elegantes de Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
     <style>
         body {
             margin: 0;
             padding: 0;
             min-height: 100vh;
-            background-color: #0d1117; 
-            color: #d4af37; 
-            font-family: 'Georgia', serif;
+            background-color: #080a0f; /* Un negro/azul aún más profundo */
+            color: #e6c875; /* Dorado más suave y romántico */
+            font-family: 'Playfair Display', serif;
             display: flex;
             justify-content: center;
             align-items: center;
             flex-direction: column;
             text-align: center;
-            overflow-x: hidden;
+            overflow: hidden; /* Evita el scroll */
             position: relative;
         }
 
         #contenedor-texto {
-            font-size: 26px;
+            font-size: 28px;
             padding: 30px;
             line-height: 1.6;
             opacity: 1;
-            transition: opacity 1s ease-in-out;
+            transition: opacity 1.2s ease-in-out;
             cursor: pointer;
             user-select: none;
             z-index: 10;
+            text-shadow: 0 0 10px rgba(230, 200, 117, 0.2);
         }
 
         .oculto {
@@ -40,143 +44,183 @@
         #contenedor-invitacion {
             display: none;
             opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-            width: 90%;
-            max-width: 400px;
-            background: linear-gradient(135deg, #1a202c, #0d1117);
-            border: 2px solid #d4af37;
-            border-radius: 15px;
-            padding: 30px 20px;
-            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            transition: opacity 2s ease-in-out;
+            width: 85%;
+            max-width: 380px;
+            background: linear-gradient(145deg, #131722, #080a0f);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+            padding: 40px 25px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.15), inset 0 0 20px rgba(0,0,0,0.8);
             position: relative;
             z-index: 10;
         }
 
+        /* Adornos esquineros más sutiles */
         .esquina {
             position: absolute;
-            width: 40px;
-            height: 40px;
-            border: 2px solid #d4af37;
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d4af37;
+            opacity: 0.6;
         }
-        .esquina-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
-        .esquina-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
-        .esquina-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
-        .esquina-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+        .esquina-tl { top: 15px; left: 15px; border-right: none; border-bottom: none; border-top-left-radius: 10px; }
+        .esquina-tr { top: 15px; right: 15px; border-left: none; border-bottom: none; border-top-right-radius: 10px;}
+        .esquina-bl { bottom: 15px; left: 15px; border-right: none; border-top: none; border-bottom-left-radius: 10px;}
+        .esquina-br { bottom: 15px; right: 15px; border-left: none; border-top: none; border-bottom-right-radius: 10px;}
 
         .titulo-invitacion {
-            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
-            font-size: 32px;
-            margin-bottom: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 42px;
+            margin-bottom: 20px;
             color: #f3e5ab; 
-            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            text-shadow: 0 0 15px rgba(243, 229, 171, 0.4);
+            line-height: 1.1;
         }
 
         .subtitulo {
-            font-size: 20px;
+            font-size: 18px;
             font-style: italic;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            color: #c9a752;
         }
 
         .evento-principal {
-            font-size: 24px;
-            font-weight: bold;
-            margin: 15px 0;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 20px 0;
             text-transform: uppercase;
-            letter-spacing: 2px;
-            border-top: 1px solid rgba(212, 175, 55, 0.3);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 10px 0;
+            letter-spacing: 3px;
+            position: relative;
+            padding: 15px 0;
         }
+        
+        /* Líneas decorativas para el evento */
+        .evento-principal::before, .evento-principal::after {
+            content: '';
+            position: absolute;
+            left: 20%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.6), transparent);
+        }
+        .evento-principal::before { top: 0; }
+        .evento-principal::after { bottom: 0; }
 
         .detalles {
-            font-size: 16px;
-            line-height: 1.8;
-            margin-bottom: 25px;
-            font-family: Arial, sans-serif;
+            font-size: 17px;
+            line-height: 2;
+            margin-bottom: 30px;
         }
 
         .detalles span {
             color: #f3e5ab;
-            font-weight: bold;
+            font-style: italic;
         }
 
         .mensaje-romantico {
-            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
-            font-size: 22px;
-            margin-bottom: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #d4af37;
         }
 
         .pregunta {
-            font-size: 22px;
+            font-size: 20px;
             margin: 20px 0;
             font-style: italic;
         }
 
         .boton-aceptar {
             background: transparent;
-            color: #d4af37;
-            border: 2px solid #d4af37;
-            padding: 12px 30px;
-            font-size: 18px;
+            color: #f3e5ab;
+            border: 1px solid #d4af37;
+            padding: 12px 35px;
+            font-size: 16px;
             border-radius: 30px;
             cursor: pointer;
-            font-family: 'Georgia', serif;
-            font-weight: bold;
-            transition: all 0.3s ease;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            animation: latido-suave 2.5s infinite; /* El botón late */
+        }
+
+        @keyframes latido-suave {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
+            50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(212, 175, 55, 0.5); border-color: #f3e5ab; }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); }
         }
 
         .boton-aceptar:hover {
-            background: #d4af37;
-            color: #0d1117;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+            background: rgba(212, 175, 55, 0.1);
         }
 
         #mensaje-final {
             display: none;
             opacity: 0;
-            transition: opacity 1.5s ease-in-out;
-            font-size: 22px;
+            transition: opacity 2s ease-in-out;
+            font-size: 24px;
             padding: 30px;
             line-height: 1.8;
             max-width: 500px;
             z-index: 10;
         }
 
+        /* Corazón latiente al final */
+        .corazon-final {
+            font-size: 50px;
+            margin-top: 20px;
+            animation: latido-corazon 1.5s infinite alternate;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(220, 20, 60, 0.6));
+        }
+
+        @keyframes latido-corazon {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.2); }
+        }
+
         .instruccion {
             position: absolute;
-            bottom: 20px;
-            font-size: 14px;
-            opacity: 0.5;
+            bottom: 30px;
+            font-size: 13px;
+            opacity: 0.3;
             font-family: Arial, sans-serif;
             color: #ffffff;
             z-index: 10;
             pointer-events: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
+        /* Efecto de Chispas Flotantes (Magia/Velas) */
         .luces-fondo {
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
             z-index: 0;
             pointer-events: none;
-            overflow: hidden;
         }
 
-        .luz {
+        .chispa {
             position: absolute;
-            background: radial-gradient(circle, rgba(255,223,0,0.4) 0%, rgba(255,223,0,0) 70%);
+            background: #f3e5ab;
             border-radius: 50%;
-            animation: titilar 4s infinite alternate;
+            box-shadow: 0 0 10px #f3e5ab, 0 0 20px #d4af37;
+            opacity: 0;
+            animation: flotar linear infinite;
         }
 
-        @keyframes titilar {
-            0% { transform: scale(1); opacity: 0.3; }
-            100% { transform: scale(1.5); opacity: 0.7; }
+        @keyframes flotar {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
         }
     </style>
 </head>
@@ -196,21 +240,21 @@
         <div class="esquina esquina-bl"></div>
         <div class="esquina esquina-br"></div>
 
-        <div class="titulo-invitacion">Una Invitación Especial<br>para ti</div>
+        <div class="titulo-invitacion">Una Invitación<br>Especial</div>
         
         <div class="subtitulo">Nuestra Noche de Música</div>
         
         <div class="evento-principal">
-            Candlelight:<br>Tributo a Bruno Mars
+            Candlelight<br><span style="font-size: 16px; font-weight: normal; letter-spacing: 1px;">Tributo a Bruno Mars</span>
         </div>
         
         <div class="detalles">
-            📍 <span>Lugar:</span> Teatro Colón, Bogotá<br>
-            📅 <span>Fecha:</span> Jueves, 13 de Agosto<br>
-            🕒 <span>Hora:</span> 21:15
+            <span>📍 Lugar:</span> Teatro Colón, Bogotá<br>
+            <span>📅 Fecha:</span> Jueves, 13 de Agosto<br>
+            <span>🕒 Hora:</span> 21:15
         </div>
         
-        <div class="mensaje-romantico">¡Para celebrar nuestro amor con la música!</div>
+        <div class="mensaje-romantico">¡Para celebrar nuestro amor!</div>
         
         <div class="pregunta">¿Aceptas tener esta cita conmigo?</div>
         <button class="boton-aceptar" id="btn-aceptar">¡Sí, acepto!</button>
@@ -221,24 +265,32 @@
         Eres mi lugar favorito, mi más linda oración y la persona con la que quiero seguir creando recuerdos inolvidables.<br><br>
         Gracias por llenar mis días de luz y por enseñarme lo bonito que es amar.<br><br>
         Te amo con todo mi corazón.<br>
-        <strong>¡Feliz aniversario! ✨</strong>
+        <strong>¡Feliz aniversario, hermosa!</strong><br>
+        <div class="corazon-final">❤️</div>
     </div>
     
     <div class="instruccion" id="instruccion">Toca la pantalla para continuar</div>
 
     <script>
+        // Generador de polvo de estrellas (chispas mágicas)
         const contenedorLuces = document.getElementById('luces');
-        for (let i = 0; i < 15; i++) {
-            const luz = document.createElement('div');
-            luz.classList.add('luz');
-            const size = Math.random() * 150 + 50;
-            luz.style.width = size + 'px';
-            luz.style.height = size + 'px';
-            luz.style.left = Math.random() * 100 + 'vw';
-            luz.style.top = Math.random() * 100 + 'vh';
-            luz.style.animationDelay = (Math.random() * 2) + 's';
-            luz.style.animationDuration = (Math.random() * 3 + 2) + 's';
-            contenedorLuces.appendChild(luz);
+        for (let i = 0; i < 40; i++) {
+            const chispa = document.createElement('div');
+            chispa.classList.add('chispa');
+            
+            // Tamaños aleatorios muy pequeños
+            const size = Math.random() * 3 + 1; 
+            chispa.style.width = size + 'px';
+            chispa.style.height = size + 'px';
+            
+            // Posiciones aleatorias a lo ancho
+            chispa.style.left = Math.random() * 100 + 'vw';
+            
+            // Duración y retrasos aleatorios para que sea orgánico
+            chispa.style.animationDuration = (Math.random() * 10 + 5) + 's';
+            chispa.style.animationDelay = (Math.random() * 5) + 's';
+            
+            contenedorLuces.appendChild(chispa);
         }
 
         const mensajes = [
@@ -253,7 +305,7 @@
 
         let indiceActual = -1;
         let estado = 'textos';
-        let musicaIniciada = false; // Variable para controlar la música
+        let musicaIniciada = false; 
         
         const contenedorTexto = document.getElementById('contenedor-texto');
         const contenedorInvitacion = document.getElementById('contenedor-invitacion');
@@ -265,7 +317,6 @@
         document.body.addEventListener('click', (e) => {
             if (e.target.id === 'btn-aceptar') return;
 
-            // Iniciar música en el PRIMER clic
             if (!musicaIniciada) {
                 musica.play().catch(error => console.log("El navegador bloqueó el autoplay", error));
                 musicaIniciada = true;
@@ -279,7 +330,7 @@
                         indiceActual++;
                         contenedorTexto.innerText = mensajes[indiceActual];
                         contenedorTexto.classList.remove('oculto');
-                    }, 800); 
+                    }, 1000); // Un poco más lento el fade para más misterio
 
                 } else if (indiceActual === mensajes.length - 1) {
                     estado = 'invitacion';
@@ -292,8 +343,8 @@
                         
                         setTimeout(() => {
                             contenedorInvitacion.style.opacity = 1;
-                        }, 50);
-                    }, 800);
+                        }, 100);
+                    }, 1000);
                 }
             }
         });
@@ -308,8 +359,8 @@
                 
                 setTimeout(() => {
                     mensajeFinal.style.opacity = 1;
-                }, 50);
-            }, 1000);
+                }, 100);
+            }, 1200);
         });
     </script>
 </body>
