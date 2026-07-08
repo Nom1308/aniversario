@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #0d1117; 
+            color: #d4af37; 
+            font-family: 'Georgia', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        #contenedor-texto {
+            font-size: 26px;
+            padding: 30px;
+            line-height: 1.6;
+            opacity: 1;
+            transition: opacity 1s ease-in-out;
+            cursor: pointer;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .oculto {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+
+        #contenedor-invitacion {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            width: 90%;
+            max-width: 400px;
+            background: linear-gradient(135deg, #1a202c, #0d1117);
+            border: 2px solid #d4af37;
+            border-radius: 15px;
+            padding: 30px 20px;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+
+        .esquina {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 2px solid #d4af37;
+        }
+        .esquina-tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+        .esquina-tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+        .esquina-bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+        .esquina-br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+        .titulo-invitacion {
+            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #f3e5ab; 
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .subtitulo {
+            font-size: 20px;
+            font-style: italic;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .evento-principal {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px 0;
+        }
+
+        .detalles {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            font-family: Arial, sans-serif;
+        }
+
+        .detalles span {
+            color: #f3e5ab;
+            font-weight: bold;
+        }
+
+        .mensaje-romantico {
+            font-family: 'Brush Script MT', 'Lucida Handwriting', cursive;
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .pregunta {
+            font-size: 22px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+
+        .boton-aceptar {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .boton-aceptar:hover {
+            background: #d4af37;
+            color: #0d1117;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+
+        #mensaje-final {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            font-size: 22px;
+            padding: 30px;
+            line-height: 1.8;
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .instruccion {
+            position: absolute;
+            bottom: 20px;
+            font-size: 14px;
+            opacity: 0.5;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .luces-fondo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .luz {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,223,0,0.4) 0%, rgba(255,223,0,0) 70%);
+            border-radius: 50%;
+            animation: titilar 4s infinite alternate;
+        }
+
+        @keyframes titilar {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-fondo" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="luces-fondo" id="luces"></div>
+
+    <div id="contenedor-texto">Toca la pantalla...</div>
+    
+    <div id="contenedor-invitacion">
+        <div class="esquina esquina-tl"></div>
+        <div class="esquina esquina-tr"></div>
+        <div class="esquina esquina-bl"></div>
+        <div class="esquina esquina-br"></div>
+
+        <div class="titulo-invitacion">Una Invitación Especial<br>para ti</div>
+        
+        <div class="subtitulo">Nuestra Noche de Música</div>
+        
+        <div class="evento-principal">
+            Candlelight:<br>Tributo a Bruno Mars
+        </div>
+        
+        <div class="detalles">
+            📍 <span>Lugar:</span> Teatro Colón, Bogotá<br>
+            📅 <span>Fecha:</span> Jueves, 13 de Agosto<br>
+            🕒 <span>Hora:</span> 21:15
+        </div>
+        
+        <div class="mensaje-romantico">¡Para celebrar nuestro amor con la música!</div>
+        
+        <div class="pregunta">¿Aceptas tener esta cita conmigo?</div>
+        <button class="boton-aceptar" id="btn-aceptar">¡Sí, acepto!</button>
+    </div>
+
+    <div id="mensaje-final">
+        Gracias por estos dos increíbles años a mi lado.<br><br>
+        Eres mi lugar favorito, mi más linda oración y la persona con la que quiero seguir creando recuerdos inolvidables.<br><br>
+        Gracias por llenar mis días de luz y por enseñarme lo bonito que es amar.<br><br>
+        Te amo con todo mi corazón.<br>
+        <strong>¡Feliz aniversario! ✨</strong>
+    </div>
+    
+    <div class="instruccion" id="instruccion">Toca la pantalla para continuar</div>
+
+    <script>
+        const contenedorLuces = document.getElementById('luces');
+        for (let i = 0; i < 15; i++) {
+            const luz = document.createElement('div');
+            luz.classList.add('luz');
+            const size = Math.random() * 150 + 50;
+            luz.style.width = size + 'px';
+            luz.style.height = size + 'px';
+            luz.style.left = Math.random() * 100 + 'vw';
+            luz.style.top = Math.random() * 100 + 'vh';
+            luz.style.animationDelay = (Math.random() * 2) + 's';
+            luz.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            contenedorLuces.appendChild(luz);
+        }
+
+        const mensajes = [
+            "Hola, hermosa...",
+            "Sé que pronto será una fecha muy especial para nosotros.",
+            "Nuestro segundo aniversario...",
+            "Y estuve pensando mucho en cómo celebrarlo.",
+            "Quería prepararte una sorpresa...",
+            "Algo mágico, iluminado y lleno de música.",
+            "¿Estás lista?"
+        ];
+
+        let indiceActual = -1;
+        let estado = 'textos';
+        let musicaIniciada = false; // Variable para controlar la música
+        
+        const contenedorTexto = document.getElementById('contenedor-texto');
+        const contenedorInvitacion = document.getElementById('contenedor-invitacion');
+        const mensajeFinal = document.getElementById('mensaje-final');
+        const instruccion = document.getElementById('instruccion');
+        const btnAceptar = document.getElementById('btn-aceptar');
+        const musica = document.getElementById('musica-fondo');
+
+        document.body.addEventListener('click', (e) => {
+            if (e.target.id === 'btn-aceptar') return;
+
+            // Iniciar música en el PRIMER clic
+            if (!musicaIniciada) {
+                musica.play().catch(error => console.log("El navegador bloqueó el autoplay", error));
+                musicaIniciada = true;
+            }
+
+            if (estado === 'textos') {
+                if (indiceActual < mensajes.length - 1) {
+                    contenedorTexto.classList.add('oculto');
+                    
+                    setTimeout(() => {
+                        indiceActual++;
+                        contenedorTexto.innerText = mensajes[indiceActual];
+                        contenedorTexto.classList.remove('oculto');
+                    }, 800); 
+
+                } else if (indiceActual === mensajes.length - 1) {
+                    estado = 'invitacion';
+                    contenedorTexto.classList.add('oculto');
+                    instruccion.classList.add('oculto');
+                    
+                    setTimeout(() => {
+                        contenedorTexto.style.display = 'none';
+                        contenedorInvitacion.style.display = 'block';
+                        
+                        setTimeout(() => {
+                            contenedorInvitacion.style.opacity = 1;
+                        }, 50);
+                    }, 800);
+                }
+            }
+        });
+
+        btnAceptar.addEventListener('click', () => {
+            estado = 'final';
+            contenedorInvitacion.style.opacity = 0;
+            
+            setTimeout(() => {
+                contenedorInvitacion.style.display = 'none';
+                mensajeFinal.style.display = 'block';
+                
+                setTimeout(() => {
+                    mensajeFinal.style.opacity = 1;
+                }, 50);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
